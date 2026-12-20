@@ -1,0 +1,46 @@
+# Technical Decisions
+
+## TD-001 — Primary football data provider: football-data.org
+- **Status:** Accepted
+- **Why:** Free tier is rate-limited per minute (10 requests/minute) rather than per day, covers 12 major competitions, and suits scheduled sync plus caching.
+- **Trade-offs:** Basic data depth (scores, fixtures, tables, lineups). Free tier has a delay on match events, so the UI labels match data as delayed and never as live. Free tier terms are reported as personal/educational use; verify the provider's terms before any commercial use.
+- **Alternative kept open:** API-Football (100 requests/day on free tier, richer statistics) as an optional second adapter.
+- **Design consequence:** All provider code sits behind a `FootballDataProvider` interface in the `integration` package. Services never depend on a vendor.
+- **Verify again in Phase 8:** free-tier limits and competitions can change.
+
+## TD-002 — Frontend tooling: Vite
+- **Status:** Accepted
+- **Why:** Create React App is no longer maintained. Vite is fast, simple and the standard choice for new React projects.
+
+## TD-003 — Database migrations: Flyway
+- **Status:** Accepted
+- **Why:** Versioned SQL migrations keep schema changes reviewable and reproducible. Hibernate `ddl-auto` will be set to `validate`, not `update`, so entities and schema must match.
+
+## TD-004 — JWT handling
+- **Status:** Accepted for the learning phase; revisit in Phase 5
+- **Decision:** Keep the access token in memory (React state), with a refresh token in an httpOnly cookie to be added later.
+- **Why:** Avoids storing tokens in localStorage, where any XSS flaw could read them.
+- **Trade-off:** In-memory tokens are lost on page refresh until the refresh-cookie flow exists. We will explain and decide the final flow in Phase 5.
+
+## TD-005 — Secrets
+- **Decision:** No credentials in source control. Database password, JWT secret and API keys come from environment variables; the repo contains only a `.env.example`.
+
+## TD-006 — Languages
+- Backend: Java only. Frontend: JavaScript only. No Kotlin.
+
+## TD-007 — Spring Boot 4.1.x on Java 17
+- **Status:** Accepted
+- **Why:** Latest stable line at project start. Java 17 is the minimum and our baseline. `JAVA_HOME` set to Temurin 17 so Maven and `java` agree.
+
+## TD-008 — Dedicated database user, credentials via environment variables
+- **Status:** Accepted
+- **Decision:** App connects as `football_hub_app` (privileges only on `football_hub`), never as root. `DB_USERNAME` and `DB_PASSWORD` come from environment variables.
+
+## TD-009 — Schema design choices (V1)
+- `league_teams` join table (not in the original table list): a team can play in several leagues and changes league across seasons.
+- `source` column (`API`/`DEMO`) on leagues, teams, players, matches, standings, enforced by CHECK constraints.
+- Kickoff column is named `kickoff_at` because `utc_date` is a reserved word in MySQL.
+- Match status is a VARCHAR with a CHECK constraint (not a MySQL ENUM), to keep JPA mapping and later changes simple.
+- Deleting a team that has matches is blocked (`ON DELETE RESTRICT`); deleting a league removes its matches and standings; deleting a user removes their comments and favorites but keeps their news articles (`author_id` set to NULL).
+- Favorites use composite primary keys, so duplicates are impossible.
+- Hibernate `ddl-auto=validate`: Flyway owns the schema.
