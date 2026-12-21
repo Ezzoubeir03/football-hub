@@ -44,3 +44,5 @@
 - Deleting a team that has matches is blocked (`ON DELETE RESTRICT`); deleting a league removes its matches and standings; deleting a user removes their comments and favorites but keeps their news articles (`author_id` set to NULL).
 - Favorites use composite primary keys, so duplicates are impossible.
 - Hibernate `ddl-auto=validate`: Flyway owns the schema.
+## TD-010 — Standings are computed from finished matches
+- Table order: points, goal difference, goals scored, then team name. The `standings` table is reserved for provider-synced data (Phase 8).

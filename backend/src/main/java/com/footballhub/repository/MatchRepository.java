@@ -32,4 +32,12 @@ public interface MatchRepository extends JpaRepository<FootballMatch, Long> {
             where m.id = :id
             """)
     Optional<FootballMatch> findDetailedById(@Param("id") Long id);
+
+        @Query("""
+            select m from FootballMatch m
+            join fetch m.homeTeam join fetch m.awayTeam
+            where m.league.id = :leagueId and m.season = :season and m.status = 'FINISHED'
+              and m.homeScore is not null and m.awayScore is not null
+            """)
+    List<FootballMatch> findFinished(@Param("leagueId") Long leagueId, @Param("season") String season);
 }
