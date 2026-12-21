@@ -1,34 +1,33 @@
 # Development Progress
 
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-21
 
 ## Current phase
-Phase 3 — Database development
+Phase 4 — Backend development (starting)
 
 ## Current working feature
-Database creation, Flyway migration V1, backend-to-MySQL connectivity
+Leagues: first vertical slice (entity, repository, service, controller, demo data)
 
 ## Completed tasks
-- Phase 1: planning, architecture, provider evaluation (PROJECT_PLAN.md, TECHNICAL_DECISIONS.md)
-- Phase 2: environment check (Java 17, Maven 3.9, Node 22, npm 10, MySQL 8.0.44, Git 2.49); JAVA_HOME fixed to Temurin 17; Spring Boot backend and Vite React frontend created; developer reported both apps start (verified by the developer, not by the AI agent)
-- Phase 3 (partly): V1 migration written and syntax-checked
+- Phase 1: planning, architecture, provider evaluation
+- Phase 2: environment (Java 17 via JAVA_HOME, Maven 3.9, Node 22, MySQL 8.0.44, Git); Spring Boot 4.2.1 backend and Vite React frontend created
+- Phase 3: old football_hub database dropped and recreated; app user `football_hub_app`; dependencies (JPA, Flyway, MySQL driver); datasource via DB_USERNAME / DB_PASSWORD env vars; Flyway applied V1 (14 tables + roles seeded); backend started successfully (reported by developer)
 
 ## Files created or modified
-- PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md
-- backend/ (Spring Initializr: web, validation, actuator)
-- frontend/ (Vite + React, react-router-dom, axios)
-- backend/src/main/resources/db/migration/V1__create_schema.sql (to be added by developer)
+- PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, .gitignore
+- backend/pom.xml, backend/src/main/resources/application.properties
+- backend/src/main/resources/db/migration/V1__create_schema.sql
 
 ## Tests performed
-- V1__create_schema.sql executed on MariaDB in the AI agent's sandbox: 14 tables created, roles seeded, CHECK constraints rejected a team playing itself and an invalid `source` value. This is NOT a MySQL 8 test.
-- Not yet run: migration on the developer's MySQL 8, Spring Boot startup with database.
+- Backend starts and connects to MySQL; Flyway migration V1 applied (reported by developer)
+- Not yet done: automated tests; API endpoint tests
 
 ## Known errors
-None known.
+None. Lessons: `setx` only affects NEW terminals (use `set` for the current one); `EXIT;` is not valid in Workbench.
 
 ## Remaining tasks
-- Create database and app user; add JPA, MySQL, Flyway dependencies; configure datasource via env vars; run backend and confirm Flyway applied V1
-- Phase 4 onward (see PROJECT_PLAN.md)
+- Leagues slice, then teams, players, matches, standings, news, comments, favorites
+- Phase 5 security (JWT), Phase 6+ frontend, football API sync, testing, deployment
 
 ## Exact next step
-Run the Phase 3 setup steps, start the backend, and confirm the 14 tables exist in MySQL Workbench or the mysql client.
+Create the League entity, repository, service, controller and V2 demo data; test GET /api/leagues.
