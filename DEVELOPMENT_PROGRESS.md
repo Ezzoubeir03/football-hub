@@ -3,31 +3,36 @@
 **Last updated:** 2026-12-21
 
 ## Current phase
-Phase 4 — Backend development (starting)
+Phase 4 — Backend development
 
 ## Current working feature
-Leagues: first vertical slice (entity, repository, service, controller, demo data)
+Matches API (fixtures and results)
 
 ## Completed tasks
 - Phase 1: planning, architecture, provider evaluation
-- Phase 2: environment (Java 17 via JAVA_HOME, Maven 3.9, Node 22, MySQL 8.0.44, Git); Spring Boot 4.2.1 backend and Vite React frontend created
-- Phase 3: old football_hub database dropped and recreated; app user `football_hub_app`; dependencies (JPA, Flyway, MySQL driver); datasource via DB_USERNAME / DB_PASSWORD env vars; Flyway applied V1 (14 tables + roles seeded); backend started successfully (reported by developer)
+- Phase 2: environment (Java 17, Maven, Node 22, MySQL 8, Git), backend and frontend skeletons
+- Phase 3: database `football_hub`, app user, Flyway V1 schema (14 tables)
+- Phase 4 so far (each slice reported working by the developer):
+  - Leagues API + V2 demo data
+  - Teams API (+ teams by league) + V3 demo data
+  - Players API (+ players by team) + V4 demo data
 
 ## Files created or modified
-- PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, .gitignore
-- backend/pom.xml, backend/src/main/resources/application.properties
-- backend/src/main/resources/db/migration/V1__create_schema.sql
+- Docs: PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, .gitignore
+- Backend: entity, repository, dto, service, controller, exception packages for League, Team, Player
+- Migrations: V1 schema, V2 leagues, V3 teams, V4 players
 
 ## Tests performed
-- Backend starts and connects to MySQL; Flyway migration V1 applied (reported by developer)
-- Not yet done: automated tests; API endpoint tests
+- Manual endpoint checks in the browser for leagues, teams, players (reported by developer)
+- No automated tests yet
 
 ## Known errors
-None. Lessons: `setx` only affects NEW terminals (use `set` for the current one); `EXIT;` is not valid in Workbench.
+None. Lessons: run Git only from the root folder; `setx` affects only new terminals.
 
 ## Remaining tasks
-- Leagues slice, then teams, players, matches, standings, news, comments, favorites
-- Phase 5 security (JWT), Phase 6+ frontend, football API sync, testing, deployment
+- Matches (in progress), standings, news, comments, favorites, user profiles
+- Phase 5 security (JWT), Phase 6-7 frontend, Phase 8 football API sync, Phase 9 tests, Phase 10 deployment
+- Replace the local dev database password before any deployment
 
 ## Exact next step
-Create the League entity, repository, service, controller and V2 demo data; test GET /api/leagues.
+Add FootballMatch entity, repository, DTO, service, controller and V5 demo data; test /api/matches.
