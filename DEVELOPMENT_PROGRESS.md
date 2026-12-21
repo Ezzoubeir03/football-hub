@@ -3,36 +3,35 @@
 **Last updated:** 2026-12-21
 
 ## Current phase
-Phase 4 — Backend development
+Phase 4 — Backend development (partly complete)
 
 ## Current working feature
-Matches API (fixtures and results)
+Swagger/OpenAPI for API testing
 
 ## Completed tasks
 - Phase 1: planning, architecture, provider evaluation
-- Phase 2: environment (Java 17, Maven, Node 22, MySQL 8, Git), backend and frontend skeletons
-- Phase 3: database `football_hub`, app user, Flyway V1 schema (14 tables)
-- Phase 4 so far (each slice reported working by the developer):
-  - Leagues API + V2 demo data
-  - Teams API (+ teams by league) + V3 demo data
-  - Players API (+ players by team) + V4 demo data
+- Phase 2: environment, backend and frontend skeletons
+- Phase 3: database, Flyway V1 schema (14 tables)
+- Phase 4 read-only APIs with demo data: Leagues (V2), Teams (V3), Players (V4), Matches (V5), Standings (computed, TD-010 accepted; committed by developer)
 
 ## Files created or modified
-- Docs: PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, .gitignore
-- Backend: entity, repository, dto, service, controller, exception packages for League, Team, Player
-- Migrations: V1 schema, V2 leagues, V3 teams, V4 players
+- Docs: README.md, PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, API_DOCUMENTATION.md, .gitignore
+- Backend: entity/repository/dto/service/controller/exception classes for League, Team, Player, FootballMatch
+- Migrations: V1 to V5; application.properties (datasource via env vars, ddl-auto=validate, UTC time zone)
 
 ## Tests performed
-- Manual endpoint checks in the browser for leagues, teams, players (reported by developer)
+- Manual browser checks of endpoints; kickoffAt confirmed as UTC (reported by developer)
 - No automated tests yet
 
 ## Known errors
-None. Lessons: run Git only from the root folder; `setx` affects only new terminals.
+None.
 
-## Remaining tasks
-- Matches (in progress), standings, news, comments, favorites, user profiles
-- Phase 5 security (JWT), Phase 6-7 frontend, Phase 8 football API sync, Phase 9 tests, Phase 10 deployment
-- Replace the local dev database password before any deployment
+## Remaining tasks (Phase 4 per master prompt)
+- Swagger/OpenAPI (in progress)
+- Entities/APIs: users and roles, news, comments, favorites
+- CRUD (create/update/delete) — needs Phase 5 security for protection
+- Request validation (Bean Validation), mapper package, pagination, Swagger/OpenAPI
+- Later phases 5-10
 
 ## Exact next step
-Add FootballMatch entity, repository, DTO, service, controller and V5 demo data; test /api/matches.
+Add springdoc dependency, open http://localhost:8080/swagger-ui/index.html and confirm endpoints work.

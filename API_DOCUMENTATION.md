@@ -1,0 +1,45 @@
+# API Documentation
+
+Base URL (local): `http://localhost:8080`
+Status: read-only endpoints. No authentication yet (added in Phase 5). Write endpoints (create/update/delete) are not implemented yet.
+
+Errors use Spring's `ProblemDetail` format, e.g. `404` with `{"status":404,"detail":"League not found: 999",...}`.
+
+All football resources include `source` (`DEMO` or `API`) and `lastSyncedAt`.
+
+## Leagues
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/leagues | List all leagues |
+| GET | /api/leagues/{id} | One league (404 if missing) |
+| GET | /api/leagues/{leagueId}/teams | Teams in a league (404 if league missing) |
+
+## Teams
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/teams | List all teams |
+| GET | /api/teams/{id} | One team |
+| GET | /api/teams/{teamId}/players | Players of a team |
+| GET | /api/teams/{teamId}/matches | Home and away matches of a team |
+
+## Players
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/players | List all players |
+| GET | /api/players/{id} | One player |
+
+## Matches
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/matches | All matches, ordered by kickoff. Optional filters: `leagueId`, `status` |
+| GET | /api/matches/{id} | One match with league and team names |
+
+`kickoffAt` is an ISO-8601 UTC instant (ends in `Z`). Status values: SCHEDULED, TIMED, IN_PLAY, PAUSED, FINISHED, POSTPONED, SUSPENDED, CANCELLED.
+
+## Standings (computed from finished matches — see TECHNICAL_DECISIONS TD-010)
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/leagues/{leagueId}/standings | Computed table; optional `season` (default: latest) |
+
+## Health
+| GET | /actuator/health | `{"status":"UP"}` |
