@@ -41,5 +41,13 @@ All football resources include `source` (`DEMO` or `API`) and `lastSyncedAt`.
 |---|---|---|
 | GET | /api/leagues/{leagueId}/standings | Computed table; optional `season` (default: latest) |
 
+## News
+| Method | Path | Description |
+|---|---|---|
+| GET | /api/news | Published articles, newest first. Optional: `leagueId`, `teamId`, `page` (default 0), `size` (default 10, max 50) |
+| GET | /api/news/{slug} | One published article with full `content` (404 if missing or unpublished) |
+
+The list returns `{content, page, size, totalElements, totalPages}`. Unpublished drafts are never returned.
+
 ## Health
 | GET | /actuator/health | `{"status":"UP"}` |
