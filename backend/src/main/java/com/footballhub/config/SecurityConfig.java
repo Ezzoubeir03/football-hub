@@ -31,6 +31,7 @@ public class SecurityConfig {
                                 "/api/leagues/**", "/api/teams/**", "/api/players/**",
                                 "/api/matches/**", "/api/news/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated());
