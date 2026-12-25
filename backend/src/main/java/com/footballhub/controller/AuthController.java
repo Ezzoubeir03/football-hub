@@ -1,10 +1,14 @@
 package com.footballhub.controller;
 
+import com.footballhub.dto.LoginRequest;
 import com.footballhub.dto.RegisterRequest;
+import com.footballhub.dto.TokenResponse;
 import com.footballhub.dto.UserResponse;
 import com.footballhub.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -21,5 +25,15 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public TokenResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
+    }
+
+    @GetMapping("/me")
+    public UserResponse me(@AuthenticationPrincipal Jwt jwt) {
+        return authService.currentUser(jwt.getClaimAsString("username"));
     }
 }
