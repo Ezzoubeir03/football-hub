@@ -49,3 +49,15 @@
 - Computed on request from FINISHED matches: 3 points per win, 1 per draw; order by points, goal difference, goals scored, then team name.
 - The `standings` table stays unused until Phase 8, when it will hold provider-synced tables.
 - Trade-off: always consistent with results, but cannot represent rules the data lacks (point deductions, head-to-head tie-breaks) and is recalculated on every request (fine at this scale; cache later if needed).
+
+## TD-011 — Authentication: Spring Security with JWT (Spring's built-in support)
+- **Status:** Accepted
+- Library: `spring-boot-starter-security-oauth2-resource-server` (Spring Boot 4 name). No third-party JWT library.
+- Token: HS256, issuer `football-hub`, claims `sub` (user id), `username`, `roles`; lifetime 60 minutes (`app.jwt.expiration-minutes`).
+- Secret: `JWT_SECRET` environment variable (min 32 chars). If missing, a temporary random key is generated at startup and a warning is logged (tokens die on restart). No secret is stored in code.
+- No refresh token for now (revisit in Phase 10). Access token kept in memory on the frontend (see TD-004).
+- Login by username only; wrong user and wrong password give the same 401 message. Failed-login rate limiting is not implemented yet (Phase 10).
+- CSRF disabled because the API is stateless and uses a Bearer header, not cookies.
+
+## TD-012 — Users and the first admin
+- Registration gives the `USER` role. The first admin is created at startup from `FH_ADMIN_USERNAME`, `FH_ADMIN_EMAIL`, `FH_ADMIN_PASSWORD` if set and if the user does not exist. Passwords 8-72 chars, stored with BCrypt.
