@@ -7,6 +7,8 @@ import java.time.Instant;
 @Table(name = "teams")
 public class Team {
 
+    public static final String SOURCE_MANUAL = "MANUAL";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -48,6 +50,23 @@ public class Team {
     private Instant updatedAt;
 
     protected Team() {}
+
+    public Team(String name, String shortName, String tla, String country,
+                Short foundedYear, String stadium, String logoUrl) {
+        update(name, shortName, tla, country, foundedYear, stadium, logoUrl);
+        this.source = SOURCE_MANUAL;
+    }
+
+    public void update(String name, String shortName, String tla, String country,
+                       Short foundedYear, String stadium, String logoUrl) {
+        this.name = name;
+        this.shortName = shortName;
+        this.tla = tla;
+        this.country = country;
+        this.foundedYear = foundedYear;
+        this.stadium = stadium;
+        this.logoUrl = logoUrl;
+    }
 
     public Long getId() { return id; }
     public String getName() { return name; }

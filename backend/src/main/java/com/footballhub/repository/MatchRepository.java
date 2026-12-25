@@ -40,4 +40,8 @@ public interface MatchRepository extends JpaRepository<FootballMatch, Long> {
               and m.homeScore is not null and m.awayScore is not null
             """)
     List<FootballMatch> findFinished(@Param("leagueId") Long leagueId, @Param("season") String season);
+
+        @Query("select count(m) from FootballMatch m "
+            + "where m.homeTeam.id = :teamId or m.awayTeam.id = :teamId")
+    long countByTeam(@Param("teamId") Long teamId);
 }
