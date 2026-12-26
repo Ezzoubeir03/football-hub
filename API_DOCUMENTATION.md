@@ -1,7 +1,7 @@
 # API Documentation
 
 Base URL (local): `http://localhost:8080`
-Status: public read-only endpoints for football data, plus registration and login. Write endpoints (create/update/delete, admin only) are not implemented yet. Any request not listed as public requires a valid token.
+Status: public read endpoints for football data, registration and login, and admin-only write endpoints for leagues and teams. Write endpoints for players, matches and news are not implemented yet. Any request not listed as public requires a valid token.
 
 Errors use Spring's `ProblemDetail` format, e.g. `404` with `{"status":404,"detail":"League not found: 999",...}`.
 
@@ -13,6 +13,11 @@ All football resources include `source` (`DEMO` or `API`) and `lastSyncedAt`.
 | GET | /api/leagues | List all leagues |
 | GET | /api/leagues/{id} | One league (404 if missing) |
 | GET | /api/leagues/{leagueId}/teams | Teams in a league (404 if league missing) |
+| POST | /api/leagues | **Admin.** Body: `name` (required), `code`, `country`, `logoUrl`. 201, source MANUAL |
+| PUT | /api/leagues/{id} | **Admin.** Same body. 200 / 404 |
+| DELETE | /api/leagues/{id} | **Admin.** 204 / 404. Also deletes its matches and standings |
+| PUT | /api/leagues/{leagueId}/teams/{teamId}?season=2026/27 | **Admin.** Add a team to a league for a season. 204 |
+| DELETE | /api/leagues/{leagueId}/teams/{teamId}?season=2026/27 | **Admin.** Remove it. 204 |
 
 ## Teams
 | Method | Path | Description |
@@ -21,6 +26,9 @@ All football resources include `source` (`DEMO` or `API`) and `lastSyncedAt`.
 | GET | /api/teams/{id} | One team |
 | GET | /api/teams/{teamId}/players | Players of a team |
 | GET | /api/teams/{teamId}/matches | Home and away matches of a team |
+| POST | /api/teams | **Admin.** Body: `name` (required), `shortName`, `tla`, `country`, `foundedYear` (1800-2100), `stadium`, `logoUrl`. 201, source MANUAL |
+| PUT | /api/teams/{id} | **Admin.** Same body. 200 / 404 |
+| DELETE | /api/teams/{id} | **Admin.** 204 / 404 / 409 if the team has matches |
 
 ## Players
 | Method | Path | Description |

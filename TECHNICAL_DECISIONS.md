@@ -61,3 +61,11 @@
 
 ## TD-012 — Users and the first admin
 - Registration gives the `USER` role. The first admin is created at startup from `FH_ADMIN_USERNAME`, `FH_ADMIN_EMAIL`, `FH_ADMIN_PASSWORD` if set and if the user does not exist. Passwords 8-72 chars, stored with BCrypt.
+
+## TD-013 — `MANUAL` data source and admin-only writes
+- **Status:** Accepted
+- Records entered by an administrator have `source = 'MANUAL'` (migration V7 widened the CHECK constraints on leagues, teams, players and matches). The UI must label them as admin-added, never as demo or API data.
+- Write endpoints (POST/PUT/DELETE) require the `ADMIN` role. Reads stay public. Rules are per resource in `SecurityConfig` (leagues, teams done; players, matches, news to follow).
+- Deleting a league cascades to its matches, standings, league links and favorites. A team that has matches cannot be deleted (409).
+- Teams are linked to leagues per season through `league_teams` (PUT/DELETE /api/leagues/{leagueId}/teams/{teamId}?season=2026/27).
+- Known limitation: roles are stored inside the JWT, so a role change takes effect only at the next login (token lifetime 60 minutes).

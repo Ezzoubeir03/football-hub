@@ -6,7 +6,7 @@
 Phase 5 — Authentication and security (in progress)
 
 ## Current working feature
-Admin-only CRUD, starting with Leagues
+Admin-only CRUD: Leagues and Teams done; next Players
 
 ## Completed tasks
 - Phase 1: planning, architecture, provider evaluation
@@ -14,7 +14,7 @@ Admin-only CRUD, starting with Leagues
 - Phase 3: database, Flyway V1 schema (14 tables)
 - Phase 4 read-only APIs with demo data: Leagues (V2), Teams (V3), Players (V4), Matches (V5), Standings (computed, TD-010 accepted; verified), Swagger UI (verified), News with pagination (V6; verified by developer)
 
-- Phase 5 so far: Spring Security baseline (default deny), registration with BCrypt, initial admin from env vars, login with JWT, GET /api/auth/me (commits pushed to GitHub)
+- Phase 5 so far: Spring Security baseline (default deny), registration with BCrypt, initial admin from env vars, login with JWT, GET /api/auth/me, admin-only CRUD for Leagues and Teams with MANUAL source (V7) and Swagger Authorize button (commits pushed to GitHub)
 
 ## Files created or modified
 - Docs: README.md, PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, API_DOCUMENTATION.md, .gitignore
@@ -35,4 +35,4 @@ None.
 - Later phases 5-10
 
 ## Exact next step
-Part 4a: admin-only create/update/delete for Leagues, then repeat for teams, players, matches, news; then security testing, comments, favorites, user profile.
+Admin CRUD for Players, then Matches, then News; then security testing (Phase 5), then Phase 6 frontend. Comments, favorites and profile are built alongside their frontend pages (Option B).
