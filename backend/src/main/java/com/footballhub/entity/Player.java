@@ -8,6 +8,8 @@ import java.time.LocalDate;
 @Table(name = "players")
 public class Player {
 
+    public static final String SOURCE_MANUAL = "MANUAL";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -49,6 +51,23 @@ public class Player {
     private Instant updatedAt;
 
     protected Player() {}
+
+    public Player(Long teamId, String name, String position, String nationality,
+                  LocalDate dateOfBirth, Short shirtNumber, String photoUrl) {
+        update(teamId, name, position, nationality, dateOfBirth, shirtNumber, photoUrl);
+        this.source = SOURCE_MANUAL;
+    }
+
+    public void update(Long teamId, String name, String position, String nationality,
+                       LocalDate dateOfBirth, Short shirtNumber, String photoUrl) {
+        this.teamId = teamId;
+        this.name = name;
+        this.position = position;
+        this.nationality = nationality;
+        this.dateOfBirth = dateOfBirth;
+        this.shirtNumber = shirtNumber;
+        this.photoUrl = photoUrl;
+    }
 
     public Long getId() { return id; }
     public Long getTeamId() { return teamId; }

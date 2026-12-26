@@ -38,6 +38,7 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/leagues/**").hasRole("ADMIN")
                         .requestMatchers("/api/teams/**").hasRole("ADMIN")
+                        .requestMatchers("/api/players/**").hasRole("ADMIN")
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated());
         return http.build();
