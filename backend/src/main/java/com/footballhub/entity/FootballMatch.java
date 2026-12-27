@@ -7,6 +7,8 @@ import java.time.Instant;
 @Table(name = "matches")
 public class FootballMatch {
 
+    public static final String SOURCE_MANUAL = "MANUAL";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -56,6 +58,27 @@ public class FootballMatch {
     private Instant updatedAt;
 
     protected FootballMatch() {}
+
+    public FootballMatch(League league, String season, Short matchday, Instant kickoffAt,
+                         String status, Team homeTeam, Team awayTeam,
+                         Short homeScore, Short awayScore) {
+        update(league, season, matchday, kickoffAt, status, homeTeam, awayTeam, homeScore, awayScore);
+        this.source = SOURCE_MANUAL;
+    }
+
+    public void update(League league, String season, Short matchday, Instant kickoffAt,
+                       String status, Team homeTeam, Team awayTeam,
+                       Short homeScore, Short awayScore) {
+        this.league = league;
+        this.season = season;
+        this.matchday = matchday;
+        this.kickoffAt = kickoffAt;
+        this.status = status;
+        this.homeTeam = homeTeam;
+        this.awayTeam = awayTeam;
+        this.homeScore = homeScore;
+        this.awayScore = awayScore;
+    }
 
     public Long getId() { return id; }
     public League getLeague() { return league; }
