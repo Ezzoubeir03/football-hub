@@ -1,7 +1,7 @@
 # API Documentation
 
 Base URL (local): `http://localhost:8080`
-Status: public read endpoints for football data, registration and login, and admin-only write endpoints for leagues and teams. Write endpoints for players, matches and news are not implemented yet. Any request not listed as public requires a valid token.
+Status: public read endpoints for football data, registration and login, and admin-only write endpoints for leagues, teams, players, matches and news. Comments, favorites and user profile endpoints are not implemented yet. Any request not listed as public requires a valid token.
 
 Errors use Spring's `ProblemDetail` format, e.g. `404` with `{"status":404,"detail":"League not found: 999",...}`.
 
@@ -35,12 +35,18 @@ All football resources include `source` (`DEMO` or `API`) and `lastSyncedAt`.
 |---|---|---|
 | GET | /api/players | List all players |
 | GET | /api/players/{id} | One player |
+| POST | /api/players | **Admin.** Body: `name` (required), `teamId` (optional), `position`, `nationality`, `dateOfBirth` (past), `shirtNumber` (1-99), `photoUrl`. 201, source MANUAL. 400 if the team does not exist |
+| PUT | /api/players/{id} | **Admin.** Same body. 200 / 404 |
+| DELETE | /api/players/{id} | **Admin.** 204 / 404 |
 
 ## Matches
 | Method | Path | Description |
 |---|---|---|
 | GET | /api/matches | All matches, ordered by kickoff. Optional filters: `leagueId`, `status` |
 | GET | /api/matches/{id} | One match with league and team names |
+| POST | /api/matches | **Admin.** Body: `leagueId`, `season` (2026/27), `matchday`, `kickoffAt` (UTC, ends in Z), `status`, `homeTeamId`, `awayTeamId`, `homeScore`, `awayScore`. 201, source MANUAL. 400 if teams are equal, only one score is given, or a FINISHED match has no scores |
+| PUT | /api/matches/{id} | **Admin.** Same body. 200 / 404 |
+| DELETE | /api/matches/{id} | **Admin.** 204 / 404 |
 
 `kickoffAt` is an ISO-8601 UTC instant (ends in `Z`). Status values: SCHEDULED, TIMED, IN_PLAY, PAUSED, FINISHED, POSTPONED, SUSPENDED, CANCELLED.
 
@@ -56,6 +62,16 @@ All football resources include `source` (`DEMO` or `API`) and `lastSyncedAt`.
 | GET | /api/news/{slug} | One published article with full `content` (404 if missing or unpublished) |
 
 The list returns `{content, page, size, totalElements, totalPages}`. Unpublished drafts are never returned.
+
+| Method | Path | Description |
+|---|---|---|
+| POST | /api/news | **Admin.** Body: `title`, `content` (required), `summary`, `imageUrl`, `leagueId`, `teamId`, `published`. Slug is generated from the title; the author is the logged-in admin. 201 |
+| PUT | /api/news/{id} | **Admin.** Same body. Setting `published` true stamps `publishedAt`; false clears it. 200 / 404 |
+| DELETE | /api/news/{id} | **Admin.** 204 / 404 |
+| GET | /api/admin/news | **Admin.** All articles including drafts, paginated (`page`, `size`) |
+| GET | /api/admin/news/{id} | **Admin.** One article including drafts |
+
+Article content is plain text; the frontend must display it as text, never as HTML.
 
 ## Authentication
 | Method | Path | Auth | Description |
