@@ -40,6 +40,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/teams/**").hasRole("ADMIN")
                         .requestMatchers("/api/players/**").hasRole("ADMIN")
                         .requestMatchers("/api/matches/**").hasRole("ADMIN")
+                        .requestMatchers("/api/news/**").hasRole("ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated());
         return http.build();

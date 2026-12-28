@@ -21,4 +21,6 @@ public interface NewsRepository extends JpaRepository<NewsArticle, Long> {
                                       Pageable pageable);
 
     Optional<NewsArticle> findBySlugAndPublishedTrue(String slug);
+
+    boolean existsBySlug(String slug);
 }

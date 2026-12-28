@@ -52,12 +52,45 @@ public class NewsArticle {
 
     protected NewsArticle() {}
 
+    public NewsArticle(String title, String slug, String summary, String content,
+                       String imageUrl, Long authorId, Long leagueId, Long teamId) {
+        this.title = title;
+        this.slug = slug;
+        this.summary = summary;
+        this.content = content;
+        this.imageUrl = imageUrl;
+        this.authorId = authorId;
+        this.leagueId = leagueId;
+        this.teamId = teamId;
+    }
+
+    public void update(String title, String summary, String content, String imageUrl,
+                       Long leagueId, Long teamId) {
+        this.title = title;
+        this.summary = summary;
+        this.content = content;
+        this.imageUrl = imageUrl;
+        this.leagueId = leagueId;
+        this.teamId = teamId;
+    }
+
+    public void changePublished(boolean newValue) {
+        if (newValue && !this.published) {
+            this.publishedAt = Instant.now();
+        }
+        if (!newValue) {
+            this.publishedAt = null;
+        }
+        this.published = newValue;
+    }
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public String getSlug() { return slug; }
     public String getSummary() { return summary; }
     public String getContent() { return content; }
     public String getImageUrl() { return imageUrl; }
+    public Long getAuthorId() { return authorId; }
     public Long getLeagueId() { return leagueId; }
     public Long getTeamId() { return teamId; }
     public boolean isPublished() { return published; }
