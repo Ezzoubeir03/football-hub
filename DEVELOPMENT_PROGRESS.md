@@ -3,10 +3,10 @@
 **Last updated:** 2026-12-21
 
 ## Current phase
-Phase 5 — Authentication and security (in progress)
+Phase 6 — Frontend development (in progress)
 
 ## Current working feature
-Security testing (scripts/security-check.ps1), then Phase 6 frontend
+League detail page
 
 ## Completed tasks
 - Phase 1: planning, architecture, provider evaluation
@@ -15,6 +15,9 @@ Security testing (scripts/security-check.ps1), then Phase 6 frontend
 - Phase 4 read-only APIs with demo data: Leagues (V2), Teams (V3), Players (V4), Matches (V5), Standings (computed, TD-010 accepted; verified), Swagger UI (verified), News with pagination (V6; verified by developer)
 
 - Phase 5 so far: Spring Security baseline (default deny), registration with BCrypt, initial admin from env vars, login with JWT, GET /api/auth/me, admin-only CRUD for Leagues, Teams, Players, Matches and News (drafts, publishing, admin news list) with MANUAL source (V7) and Swagger Authorize button (commits pushed to GitHub)
+
+- Phase 5 complete: security-check.ps1 passed (reported by developer)
+- Phase 6 so far: frontend foundation (design system, layout, sidebar, routing, API client, useFetch), Leagues page (verified by screenshot); dashboard with match cards, league tables and news (code provided, visual check pending)
 
 ## Files created or modified
 - Docs: README.md, PROJECT_PLAN.md, TECHNICAL_DECISIONS.md, DEVELOPMENT_PROGRESS.md, API_DOCUMENTATION.md, .gitignore
@@ -35,4 +38,4 @@ None.
 - Later phases 5-10
 
 ## Exact next step
-Run security-check.ps1 and fix any FAIL; then Phase 6 frontend. Comments, favorites and profile are built alongside their frontend pages (Option B).
+Confirm the dashboard visually; build the league detail page; then team pages, player pages, Match Center, standings, news pages; then login UI, favorites, comments, profile and the admin dashboard. Comments, favorites and profile are built alongside their frontend pages (Option B).

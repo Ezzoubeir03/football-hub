@@ -69,3 +69,13 @@
 - Deleting a league cascades to its matches, standings, league links and favorites. A team that has matches cannot be deleted (409).
 - Teams are linked to leagues per season through `league_teams` (PUT/DELETE /api/leagues/{leagueId}/teams/{teamId}?season=2026/27).
 - Known limitation: roles are stored inside the JWT, so a role change takes effect only at the next login (token lifetime 60 minutes).
+
+## TD-014 — Frontend foundation (Phase 6)
+- **Status:** Accepted
+- Stack as in the master prompt: React, JavaScript, React Router, Axios, plain CSS3 (no UI library, no Tailwind/Bootstrap), Context API for auth (to come).
+- Development: Vite proxies `/api` to the backend on port 8080, so no CORS configuration is needed in development. Production CORS/reverse proxy is decided in Phase 10.
+- Design system: CSS variables in `src/index.css` (dark theme, green accent), Inter font via `@fontsource-variable/inter`, system font fallback.
+- Structure: `src/api` (Axios client + endpoint functions), `src/hooks` (`useFetch`), `src/components` (reusable UI), `src/pages`, `src/utils`.
+- Every record shows its data source with a badge (Demo data / Admin entry / Provider data). The dashboard shows a notice while demo matches are displayed.
+- Logos: no images are bundled. Crests use the `logoUrl` from the API or fall back to initials. No third-party club logos are copied into the project (trademark/licence risk).
+- Dashboard content (stats, latest results, fixtures, league tables, news) is a proposal by the developer agent, built only from existing endpoints.
