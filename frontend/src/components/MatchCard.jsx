@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { formatDate, formatDateTime } from '../utils/format'
 import Crest from './Crest'
 import SourceBadge from './SourceBadge'
@@ -13,16 +14,18 @@ const STATUS_LABEL = {
   CANCELLED: 'Cancelled',
 }
 
+export const statusLabel = (status) => STATUS_LABEL[status] ?? status
+
 function footText(match) {
   if (match.status === 'FINISHED') return `Full time · ${formatDate(match.kickoffAt)}`
   if (match.status === 'SCHEDULED' || match.status === 'TIMED') return formatDateTime(match.kickoffAt)
-  return `${STATUS_LABEL[match.status] ?? match.status} · ${formatDateTime(match.kickoffAt)}`
+  return `${statusLabel(match.status)} · ${formatDateTime(match.kickoffAt)}`
 }
 
 export default function MatchCard({ match }) {
   const hasScore = match.homeScore != null && match.awayScore != null
   return (
-    <article className="match-card">
+    <Link to={`/matches/${match.id}`} className="match-card card-link">
       <div className="match-meta">
         <span>
           {match.leagueName}
@@ -52,6 +55,6 @@ export default function MatchCard({ match }) {
         </div>
       </div>
       <div className="match-foot">{footText(match)}</div>
-    </article>
+    </Link>
   )
 }

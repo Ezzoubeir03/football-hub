@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { fetchLeagues } from '../api/football'
 import Crest from '../components/Crest'
 import SourceBadge from '../components/SourceBadge'
@@ -48,14 +49,14 @@ export default function LeaguesPage() {
           ) : (
             <div className="grid">
               {leagues.map((league) => (
-                <article key={league.id} className="card league-card">
+                <Link key={league.id} to={`/leagues/${league.id}`} className="card league-card">
                   <Crest name={league.name} logoUrl={league.logoUrl} />
                   <div>
                     <h3>{league.name}</h3>
                     <p className="meta">{league.country ?? 'Country not set'}</p>
                     <SourceBadge source={league.source} />
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           )}

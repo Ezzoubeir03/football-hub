@@ -1,126 +1,50 @@
 import {
-  fetchFinishedMatches,
   fetchLatestNews,
   fetchLeagues,
-  fetchScheduledMatches,
+  fetchMatches,
+  fetchPlayers,
+  fetchTeams,
 } from '../api/football'
-import DataSection from '../components/DataSection'
-import LeagueTableWidget from '../components/LeagueTableWidget'
-import MatchCard from '../components/MatchCard'
-import NewsCard from '../components/NewsCard'
+import FeaturedNewsPanel from '../components/dashboard/FeaturedNewsPanel'
+import HeroBanner from '../components/dashboard/HeroBanner'
+import LatestMatchesPanel from '../components/dashboard/LatestMatchesPanel'
+import PlayersPanel from '../components/dashboard/PlayersPanel'
+import PromoBanner from '../components/dashboard/PromoBanner'
+import StandingsPanel from '../components/dashboard/StandingsPanel'
+import UpcomingPanel from '../components/dashboard/UpcomingPanel'
 import { useFetch } from '../hooks/useFetch'
-
-function Stat({ value, label }) {
-  return (
-    <div className="stat">
-      <div className="stat-value">{value}</div>
-      <div className="stat-label">{label}</div>
-    </div>
-  )
-}
 
 export default function DashboardPage() {
   const leagues = useFetch(fetchLeagues)
-  const finished = useFetch(fetchFinishedMatches)
-  const scheduled = useFetch(fetchScheduledMatches)
+  const matches = useFetch(fetchMatches)
+  const teams = useFetch(fetchTeams)
+  const players = useFetch(fetchPlayers)
   const news = useFetch(fetchLatestNews)
 
-  const hasDemo = [...(finished.data ?? []), ...(scheduled.data ?? [])].some(
-    (match) => match.source === 'DEMO',
-  )
-  const count = (state) => (state.data ? state.data.length : '–')
+  const hasDemo = (matches.data ?? []).some((match) => match.source === 'DEMO')
 
   return (
     <div className="page">
-      <div className="page-header">
-        <h1>Dashboard</h1>
-        <p>Results, fixtures, tables and news at a glance.</p>
-      </div>
-
       {hasDemo && (
         <div className="notice" role="note">
-          Demo data: the matches and tables below are sample data for development, not real football
-          results. Every item is labelled with its source.
+          Demo data: the matches, tables and players below are sample data for development, not real
+          football results. Every item is labelled with its source.
         </div>
       )}
 
-      <div className="stats">
-        <Stat value={count(leagues)} label="Leagues" />
-        <Stat value={count(finished)} label="Results" />
-        <Stat value={count(scheduled)} label="Upcoming fixtures" />
+      <HeroBanner leagues={leagues} teams={teams} matches={matches} />
+
+      <div className="dash-row dash-row-top">
+        <LatestMatchesPanel matches={matches} />
+        <StandingsPanel leagues={leagues} />
+        <PlayersPanel players={players} teams={teams} />
       </div>
 
-      <DataSection
-        title="Latest results"
-        to="/matches"
-        linkLabel="Match Center"
-        state={finished}
-        emptyTitle="No results yet"
-        emptyText="Finished matches will appear here."
-      >
-        {(data) => (
-          <div className="grid-2">
-            {data
-              .slice()
-              .reverse()
-              .slice(0, 4)
-              .map((match) => (
-                <MatchCard key={match.id} match={match} />
-              ))}
-          </div>
-        )}
-      </DataSection>
-
-      <DataSection
-        title="Upcoming fixtures"
-        to="/matches"
-        linkLabel="Match Center"
-        state={scheduled}
-        emptyTitle="No upcoming fixtures"
-        emptyText="Scheduled matches will appear here."
-      >
-        {(data) => (
-          <div className="grid-2">
-            {data.slice(0, 4).map((match) => (
-              <MatchCard key={match.id} match={match} />
-            ))}
-          </div>
-        )}
-      </DataSection>
-
-      <DataSection
-        title="League tables"
-        to="/leagues"
-        linkLabel="All leagues"
-        state={leagues}
-        emptyTitle="No leagues yet"
-        emptyText="Leagues will appear here."
-      >
-        {(data) => (
-          <div className="grid-2">
-            {data.slice(0, 2).map((league) => (
-              <LeagueTableWidget key={league.id} league={league} />
-            ))}
-          </div>
-        )}
-      </DataSection>
-
-      <DataSection
-        title="Latest news"
-        to="/news"
-        linkLabel="All news"
-        state={news}
-        emptyTitle="No news yet"
-        emptyText="Published articles will appear here."
-      >
-        {(data) => (
-          <div className="grid-3">
-            {data.map((article) => (
-              <NewsCard key={article.id} article={article} />
-            ))}
-          </div>
-        )}
-      </DataSection>
+      <div className="dash-row dash-row-bottom">
+        <FeaturedNewsPanel news={news} leagues={leagues} />
+        <UpcomingPanel matches={matches} />
+        <PromoBanner />
+      </div>
     </div>
   )
 }

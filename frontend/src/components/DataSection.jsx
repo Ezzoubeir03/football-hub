@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { EmptyState, ErrorState, LoadingState } from './States'
 
-// A titled dashboard section that handles loading, error and empty states for its data.
+// A titled section that handles loading, error and empty states for its data.
 export default function DataSection({ title, to, linkLabel = 'View all', state, emptyTitle, emptyText, children }) {
   const { data, loading, error, reload } = state
   return (

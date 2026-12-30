@@ -1,7 +1,10 @@
+import { Link } from 'react-router-dom'
 import Crest from './Crest'
 
-export default function StandingsTable({ rows, limit }) {
+export default function StandingsTable({ rows, limit, full = false }) {
   const shown = limit ? rows.slice(0, limit) : rows
+  const signed = (value) => (value > 0 ? `+${value}` : value)
+
   return (
     <div className="table-wrap">
       <table className="table">
@@ -10,6 +13,15 @@ export default function StandingsTable({ rows, limit }) {
             <th>#</th>
             <th>Team</th>
             <th>P</th>
+            {full && (
+              <>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>GF</th>
+                <th>GA</th>
+              </>
+            )}
             <th>GD</th>
             <th>Pts</th>
           </tr>
@@ -19,13 +31,22 @@ export default function StandingsTable({ rows, limit }) {
             <tr key={row.teamId} className={row.position === 1 ? 'leader' : undefined}>
               <td>{row.position}</td>
               <td>
-                <div className="team-cell">
+                <Link className="team-cell" to={`/teams/${row.teamId}`}>
                   <Crest name={row.teamName} size={24} />
                   {row.teamName}
-                </div>
+                </Link>
               </td>
               <td>{row.played}</td>
-              <td>{row.goalDifference > 0 ? `+${row.goalDifference}` : row.goalDifference}</td>
+              {full && (
+                <>
+                  <td>{row.won}</td>
+                  <td>{row.draw}</td>
+                  <td>{row.lost}</td>
+                  <td>{row.goalsFor}</td>
+                  <td>{row.goalsAgainst}</td>
+                </>
+              )}
+              <td>{signed(row.goalDifference)}</td>
               <td>
                 <strong>{row.points}</strong>
               </td>
